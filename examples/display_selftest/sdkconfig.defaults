@@ -1,0 +1,6 @@
+# Target-agnostic defaults for the self-test example. Set the chip with
+#   idf.py set-target esp32s3   (or esp32 / esp32s2 / esp32c3)
+# before the first build — this file deliberately does not pin a target so the
+# same example builds on every supported chip.
+
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y

@@ -1,0 +1,16 @@
+idf_component_register(
+    SRCS
+        "src/st7789_screen.c"
+        "src/st7789_screen_test.c"
+        "src/st7789_pins.c"
+    INCLUDE_DIRS
+        "include"
+    PRIV_INCLUDE_DIRS
+        "priv_include"
+        "src"
+    REQUIRES
+        driver
+        esp_driver_spi
+        esp_driver_gpio
+        esp_lcd
+)

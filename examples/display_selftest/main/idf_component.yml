@@ -1,0 +1,6 @@
+## The st7789_screen component lives in this repo — reference it by relative
+## path. When you reuse it in your own project, drop it into components/ or add
+## it as a git dependency instead.
+dependencies:
+  st7789_screen:
+    path: "../../.."

@@ -1,0 +1,8 @@
+st7789_screen
+Copyright 2026 st7789_screen contributors
+
+This product includes software developed for the DeckUR project
+(https://github.com/kni-informatycy/DeckUR).
+
+The bundled 8x8 bitmap font (src/font8x8.h) is Daniel Hepper's
+font8x8_basic, released into the public domain.

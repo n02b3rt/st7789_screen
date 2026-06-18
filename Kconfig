@@ -1,0 +1,89 @@
+menu "st7789_screen"
+
+    menu "LCD pins (ST7789, SPI)"
+
+        comment "Passthrough pins — route to any free GPIO. Defaults are per-target;"
+        comment "the ESP32-S3 defaults match the DeckUR wiring."
+
+        config ST7789_PIN_SCLK
+            int "GPIO: LCD SCLK"
+            default 17 if IDF_TARGET_ESP32S3
+            default 18 if IDF_TARGET_ESP32
+            default 36 if IDF_TARGET_ESP32S2
+            default 4  if IDF_TARGET_ESP32C3
+            default -1
+
+        config ST7789_PIN_MOSI
+            int "GPIO: LCD MOSI"
+            default 15 if IDF_TARGET_ESP32S3
+            default 23 if IDF_TARGET_ESP32
+            default 35 if IDF_TARGET_ESP32S2
+            default 6  if IDF_TARGET_ESP32C3
+            default -1
+
+        config ST7789_PIN_CS
+            int "GPIO: LCD CS (-1 if tied to GND)"
+            default 18 if IDF_TARGET_ESP32S3
+            default 5  if IDF_TARGET_ESP32
+            default 34 if IDF_TARGET_ESP32S2
+            default 7  if IDF_TARGET_ESP32C3
+            default -1
+
+        config ST7789_PIN_DC
+            int "GPIO: LCD DC"
+            default 3 if IDF_TARGET_ESP32S3
+            default 2 if IDF_TARGET_ESP32
+            default 2 if IDF_TARGET_ESP32S2
+            default 1 if IDF_TARGET_ESP32C3
+            default -1
+
+        config ST7789_PIN_RST
+            int "GPIO: LCD RST (-1 if tied to board reset/EN)"
+            default 38 if IDF_TARGET_ESP32S3
+            default 4  if IDF_TARGET_ESP32
+            default 1  if IDF_TARGET_ESP32S2
+            default 10 if IDF_TARGET_ESP32C3
+            default -1
+
+        config ST7789_PIN_BL
+            int "GPIO: LCD Backlight (-1 if hard-wired to 3V3)"
+            default 21 if IDF_TARGET_ESP32S3
+            default 32 if IDF_TARGET_ESP32
+            default 33 if IDF_TARGET_ESP32S2
+            default 3  if IDF_TARGET_ESP32C3
+            default -1
+
+        config ST7789_BL_ACTIVE_HIGH
+            bool "Backlight active high"
+            default y
+
+    endmenu
+
+    menu "SPI bus"
+
+        config ST7789_SPI_HOST
+            int "SPI host (SPI2_HOST=1, SPI3_HOST=2)"
+            default 1
+            range 1 2
+
+        config ST7789_SPI_HZ
+            int "SPI clock [Hz]"
+            default 10000000
+            help
+              Keep this around 10 MHz while you are on breadboard jumper wires.
+              Once the display is soldered on a short, clean trace you can push
+              it to 40-80 MHz.
+
+    endmenu
+
+    config ST7789_PIN_CHECK_STRICT
+        bool "Refuse to initialize on a reserved-pin hit"
+        default y
+        help
+          When enabled, st7789_init() returns ESP_ERR_INVALID_ARG if any display
+          signal is mapped to a pin this chip reserves for SPI flash, PSRAM or
+          native USB (or to an input-only / nonexistent pin). When disabled,
+          such conflicts are logged as errors but init() continues anyway.
+          Strapping pins only ever warn, regardless of this option.
+
+endmenu
